@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Reviews - Wonderland Toy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #1e1b4b;
+            color: white;
+            padding: 40px 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 20px;
+            margin-bottom: 8px;
+            color: #a5b4fc;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #312e81;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body style="background: #f8fafc;">
+    <div class="sidebar">
+        <div class="brand"
+            style="margin-bottom: 50px; text-align: center; background: white; -webkit-background-clip: unset; -webkit-text-fill-color: var(--primary); padding: 10px; border-radius: 12px;">
+            Wonderland Admin</div>
+        <a href="admin_dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="admin.html" class="sidebar-link">📦 Inventory</a>
+        <a href="admin_orders.html" class="sidebar-link">🛒 All Orders</a>
+        <a href="admin_feedback.html" class="sidebar-link active">💬 Reviews</a>
+        <div style="position: absolute; bottom: 40px; width: calc(100% - 40px);">
+            <button onclick="logout()" class="btn btn-danger" style="width:100%;">Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div style="margin-bottom: 40px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 8px;">Customer Reviews</h1>
+            <p style="color: var(--text-muted);">Monitor and manage all store-wide feedback.</p>
+        </div>
+
+        <!-- Using the high-end list from script.js -->
+        <div id="feedbackList" style="max-width: 800px;">
+            <!-- Loaded by script.js -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth('admin');
+        loadFeedbacksAdmin();
+    </script>
+</body>
+
+</html>

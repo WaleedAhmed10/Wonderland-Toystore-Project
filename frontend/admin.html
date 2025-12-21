@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Management - Wonderland Toy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #1e1b4b;
+            color: white;
+            padding: 40px 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 20px;
+            margin-bottom: 8px;
+            color: #a5b4fc;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #312e81;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .inventory-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .inventory-form input {
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+
+<body style="background: #f8fafc;">
+    <div class="sidebar">
+        <div class="brand"
+            style="margin-bottom: 50px; text-align: center; background: white; -webkit-background-clip: unset; -webkit-text-fill-color: var(--primary); padding: 10px; border-radius: 12px;">
+            Wonderland Admin</div>
+        <a href="admin_dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="admin.html" class="sidebar-link active">📦 Inventory</a>
+        <a href="admin_orders.html" class="sidebar-link">🛒 All Orders</a>
+        <a href="admin_feedback.html" class="sidebar-link">💬 Reviews</a>
+        <div style="position: absolute; bottom: 40px; width: calc(100% - 40px);">
+            <button onclick="logout()" class="btn btn-danger" style="width:100%;">Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div style="margin-bottom: 40px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 8px;">Inventory Management</h1>
+            <p style="color: var(--text-muted);">Add and manage toys in your magical store.</p>
+        </div>
+
+        <div class="glass-card" style="padding: 32px; margin-bottom: 32px;">
+            <h3 style="margin-bottom: 20px;">Add New Toy</h3>
+            <form id="toyForm" class="inventory-form">
+                <input type="text" id="name" placeholder="Toy Name" required>
+                <input type="number" id="price" placeholder="Price" required>
+                <input type="number" id="quantity" placeholder="Quantity" required>
+                <input type="text" id="category" placeholder="Category (Action Figure, Doll, etc.)" required>
+                <input type="text" id="attributes" placeholder="Attributes (Color, Material)">
+                <input type="url" id="image_url" placeholder="Image URL (http://...)" required>
+                <button type="submit" class="btn btn-primary" style="grid-column: span 3; padding:14px;">Add to
+                    Inventory</button>
+            </form>
+        </div>
+
+        <div class="glass-card" style="padding: 0; overflow: hidden;">
+            <table id="toyTable" style="width: 100%; border-collapse: collapse;">
+                <thead style="background: #f1f5f9; text-align: left;">
+                    <tr>
+                        <th style="padding: 16px;">ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Category</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 0.95rem;">
+                    <!-- Loaded dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth('admin');
+        loadToysAdmin();
+
+        document.getElementById('toyForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const toy = {
+                name: document.getElementById('name').value,
+                price: Number(document.getElementById('price').value),
+                quantity: Number(document.getElementById('quantity').value),
+                category: document.getElementById('category').value,
+                attributes: document.getElementById('attributes').value,
+                image_url: document.getElementById('image_url').value
+            };
+            addToyAdmin(toy);
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>

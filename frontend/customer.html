@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wonderland Toy Store - Magical Adventures</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            background: linear-gradient(rgba(67, 56, 202, 0.9), rgba(67, 56, 202, 0.7)), url('https://images.unsplash.com/photo-1531346878377-a5ec20888e23?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 50px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            padding: 24px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="navbarLinks">
+        <!-- Loaded by script.js -->
+    </nav>
+
+    <div class="hero">
+        <div class="container" style="max-width: 800px;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 20px;">Wonderland Toy Store</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 32px;">Discover a world where imagination comes to
+                life. Premium toys for every magical moment.</p>
+            <a href="#shop" class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem;">Start Exploring</a>
+        </div>
+    </div>
+
+    <div class="container" id="shop">
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Search for magic..." style="flex: 2;"
+                oninput="applyFilters()">
+            <div style="display:flex; align-items:center; gap:8px; flex:1.5;">
+                <input type="number" id="minPrice" placeholder="Min $" style="width: 80px;" oninput="applyFilters()">
+                <span>-</span>
+                <input type="number" id="maxPrice" placeholder="Max $" style="width: 80px;" oninput="applyFilters()">
+            </div>
+        </div>
+
+        <div id="toyList"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; margin-bottom: 60px;">
+            <!-- Loaded by script.js -->
+        </div>
+
+        <!-- Cart Section (Hidden until used) -->
+        <div id="cartSection" class="glass-card" style="padding:40px; margin-bottom: 100px;">
+            <h2 style="margin-bottom: 32px; display: flex; align-items: center; gap: 12px;">🛒 Your Cart</h2>
+            <table id="cartTable" style="width: 100%; border-collapse: collapse;">
+                <thead style="border-bottom: 2px solid #f1f5f9;">
+                    <tr style="text-align: left;">
+                        <th style="padding: 16px;">Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div style="margin-top:40px; display:flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:8px;">Shipping Address</label>
+                    <textarea id="address" placeholder="Enter your delivery address..."
+                        style="width: 400px; padding:16px; border-radius:12px; border:1px solid #e2e8f0; font-family:inherit;"></textarea>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 1.5rem; font-weight: 800; margin-bottom: 20px;">Total: $<span
+                            id="totalAmount">0.00</span></div>
+                    <button class="btn btn-primary" onclick="generateBill()" style="padding: 16px 60px;">Complete
+                        Purchase</button>
+                    <button class="btn" onclick="clearCart()"
+                        style="margin-top:10px; background:none; color:var(--danger); border:1px solid var(--danger);">Clear
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="billModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:10000; backdrop-filter:blur(10px);">
+        <div class="glass-card" style="padding:48px; max-width:500px; text-align:center;">
+            <div style="font-size:4rem; margin-bottom:24px;">🎉</div>
+            <h2 style="margin-bottom:16px;">Order Placed!</h2>
+            <p style="color:var(--text-muted); margin-bottom:32px;">Your magical toys are being prepared for shipment.
+                You can track them in your orders.</p>
+            <button class="btn btn-primary" onclick="window.location.href='my_orders.html'" style="width:100%;">View My
+                Orders</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth('customer');
+        loadToysCustomer();
+        loadCartFromStorage();
+
+        // Specific overrides for Cart display
+        function showCart() {
+            const tb = document.querySelector('#cartTable tbody');
+            const cartSec = document.getElementById('cartSection');
+            if (!tb || cart.length === 0) {
+                if (cartSec) cartSec.style.display = 'none';
+                return;
+            }
+            cartSec.style.display = 'block';
+            tb.innerHTML = '';
+            let total = 0;
+            cart.forEach(i => {
+                total += i.price * i.quantity;
+                tb.innerHTML += `<tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding:20px; font-weight:600;">${i.name}</td>
+                    <td>$${i.price}</td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <button onclick="updateCartQuantity(${i.id},-1)" class="btn" style="padding:4px 10px; background:#f1f5f9;">-</button>
+                            ${i.quantity}
+                            <button onclick="updateCartQuantity(${i.id},1)" class="btn" style="padding:4px 10px; background:#f1f5f9;">+</button>
+                        </div>
+                    </td>
+                    <td style="font-weight:700;">$${(i.price * i.quantity).toFixed(2)}</td>
+                    <td><button onclick="removeFromCart(${i.id})" style="color:var(--danger); background:none; border:none; cursor:pointer; font-weight:600;">Remove</button></td>
+                </tr>`;
+            });
+            document.getElementById('totalAmount').textContent = total.toFixed(2);
+        }
+
+        function generateBill() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const addr = document.getElementById('address').value;
+            const total = document.getElementById('totalAmount').textContent;
+            if (!addr) return showToast('Please enter a shipping address.', 'error');
+
+            fetch('http://localhost:3000/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: cart, total, user_email: user.email, address: addr })
+            }).then(res => res.json()).then(data => {
+                cart = []; saveCartToStorage();
+                document.getElementById('billModal').style.display = 'flex';
+                updateCartBadge();
+            });
+        }
+    </script>
+</body>
+
+</html>

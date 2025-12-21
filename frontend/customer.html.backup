@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Panel - Wonderland Toy Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1>Customer Panel</h1>
+        <div>
+            <a href="my_orders.html" class="nav-btn">My Orders</a>
+            <a href="feedback.html" class="nav-btn">Feedback</a>
+            <button onclick="logout()" style="background-color:#e74c3c;">Logout</button>
+        </div>
+    </div>
+
+    <h2>Toy Shop</h2>
+    <table id="customerTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Category</th>
+                <th>Attributes</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h2>Cart</h2>
+    <table id="cartTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <div style="margin-bottom: 20px;">
+        <h3>Shipping Details</h3>
+        <textarea id="address" placeholder="Enter your full address here..."
+            style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; font-family: inherit;"
+            rows="3"></textarea>
+    </div>
+
+    <h3>Total: $<span id="totalAmount">0</span></h3>
+    <button onclick="generateBill()"
+        style="background-color: #27ae60; color: white; padding: 10px 20px; font-size: 16px;">Place Order</button>
+
+    <!-- Bill Modal -->
+    <div id="billModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+        <div
+            style="background:white; margin:10% auto; padding:20px; width:400px; border-radius:8px; text-align:center;">
+            <h2 style="color:#27ae60;">Order Placed! 🎉</h2>
+            <p><strong>Total Amount:</strong> $<span id="modalTotal"></span></p>
+            <p><strong>Estimated Delivery:</strong> 2-3 Business Days</p>
+            <p><strong>Shipping To:</strong><br><span id="modalAddress"></span></p>
+            <button onclick="closeModal()" style="background:#3498db; color:white;">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        loadToysCustomer();
+    </script>
+</body>
+
+</html>
